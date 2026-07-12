@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غلاف — رحلة في الفكر الإنساني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;500&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-950:       #05090F;
+    --midnight-900:  #0B1424;
+    --midnight-800:  #122039;
+    --midnight-700:  #1B2C49;
+    --gold-700:      #87662A;
+    --gold-600:      #AC8638;
+    --gold-500:      #C9A24B;
+    --gold-400:      #DCBA63;
+    --gold-300:      #ECD394;
+    --copper-600:    #97562F;
+    --copper-500:    #B26B3D;
+    --copper-400:    #CA8654;
+    --ivory-50:      #F6EFE0;
+    --parchment-100: #EFE2C6;
+    --muted-400:     #A99B7D;
+    --muted-500:     #897B60;
+
+    --rule-gold:    color-mix(in oklab, var(--gold-500) 44%, transparent);
+    --rule-faint:   color-mix(in oklab, var(--gold-300) 18%, transparent);
+    --grad-night:   radial-gradient(130% 100% at 50% 0%, var(--midnight-800) 0%, var(--midnight-900) 48%, var(--ink-950) 100%);
+    --shadow-page:  0 40px 100px rgba(0,0,0,.80), 0 6px 20px rgba(0,0,0,.60);
+
+    --font-display: 'Aref Ruqaa', 'Amiri', serif;
+    --font-naskh:   'Amiri', serif;
+    --font-kufi:    'Reem Kufi', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #010408;
+    padding: 32px 16px;
+  }
+
+  .cover {
+    position: relative;
+    width: min(480px, 92vw);
+    aspect-ratio: 0.707;
+    background: var(--grad-night);
+    color: var(--ivory-50);
+    font-family: var(--font-naskh);
+    box-shadow: var(--shadow-page);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  /* ── Frame ── */
+  .frame-outer {
+    position: absolute;
+    inset: clamp(12px, 3.2%, 22px);
+    border: 1px solid var(--rule-gold);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .frame-inner {
+    position: absolute;
+    inset: calc(clamp(12px, 3.2%, 22px) + 5px);
+    border: 1px solid var(--rule-faint);
+    pointer-events: none;
+    z-index: 10;
+  }
+  /* corner ornaments */
+  .frame-outer::before, .frame-outer::after,
+  .frame-inner::before, .frame-inner::after { display: none; }
+
+  /* ── Vignette ── */
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 9;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, transparent 40%, rgba(5,9,15,.55) 100%),
+      radial-gradient(ellipse 100% 30% at 50% 100%, rgba(5,9,15,.70) 0%, transparent 70%);
+  }
+
+  /* ── Content ── */
+  .content {
+    position: absolute; inset: clamp(28px, 6.5%, 48px);
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+    z-index: 20;
+  }
+
+  .series-label {
+    font-family: var(--font-kufi);
+    font-size: clamp(7px, 2cqw, 10.5px);
+    letter-spacing: .28em;
+    color: var(--gold-400);
+    opacity: .82;
+    white-space: nowrap;
+  }
+
+  /* Title — larger, more breathing room */
+  .title {
+    margin-top: clamp(10px, 3.2cqw, 22px);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 8.6cqw, 56px);
+    line-height: 1.38;
+    color: var(--gold-400);
+    text-shadow:
+      0 0 40px color-mix(in oklab, var(--gold-500) 42%, transparent),
+      0 0 80px color-mix(in oklab, var(--gold-400) 18%, transparent),
+      0 2px 4px rgba(0,0,0,.5);
+    letter-spacing: .01em;
+  }
+
+  /* Ornamental divider */
+  .divider {
+    display: flex; align-items: center; gap: 8px;
+    width: 60%; margin: clamp(12px, 3.4cqw, 20px) 0;
+  }
+  .divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  }
+  .divider-gem {
+    width: 7px; height: 7px;
+    background: var(--gold-400);
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--gold-500) 28%, transparent),
+                0 0 12px color-mix(in oklab, var(--gold-400) 50%, transparent);
+  }
+
+  /* Subtitle — more generous size */
+  .subtitle {
+    font-family: var(--font-naskh);
+    font-size: clamp(12px, 3.9cqw, 20px);
+    line-height: 1.75;
+    color: var(--parchment-100);
+    max-width: 88%;
+    font-style: italic;
+  }
+
+  /* Author block */
+  .author-block {
+    margin-top: auto;
+    display: flex; flex-direction: column;
+    align-items: center;
+    gap: clamp(5px, 1.6cqw, 10px);
+  }
+  .author-rule { width: 32px; height: 1px; background: var(--rule-gold); }
+  .author-name {
+    font-family: var(--font-naskh);
+    font-size: clamp(15px, 4.2cqw, 22px);
+    color: var(--ivory-50);
+    white-space: nowrap;
+    letter-spacing: .02em;
+  }
+  .publisher {
+    font-family: var(--font-kufi);
+    font-size: clamp(6.5px, 1.8cqw, 9.5px);
+    letter-spacing: .26em;
+    color: var(--muted-400);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover" role="img" aria-label="غلاف كتاب: رحلة في الفكر الإنساني — عصام باعزيز">
+
+  <!-- ═══════════════════════════════════════════════
+       FULL-COVER ILLUSTRATION SVG
+       Star-map of ideas: Athens · Baghdad · Neural Age
+       RTL layout — Athens right, Baghdad centre, Neural left
+  ════════════════════════════════════════════════════ -->
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 480 679"
+    preserveAspectRatio="xMidYMid slice"
+    style="position:absolute;inset:0;width:100%;height:100%;"
+  >
+    <defs>
+      <!-- Nebula glow behind Baghdad dome -->
+      <radialGradient id="nebula-gold" cx="50%" cy="58%" r="38%">
+        <stop offset="0%"   stop-color="#DCBA63" stop-opacity=".18"/>
+        <stop offset="55%"  stop-color="#C9A24B" stop-opacity=".06"/>
+        <stop offset="100%" stop-color="#C9A24B" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Nebula on right (Athens) -->
+      <radialGradient id="nebula-copper" cx="80%" cy="65%" r="28%">
+        <stop offset="0%"   stop-color="#CA8654" stop-opacity=".13"/>
+        <stop offset="100%" stop-color="#CA8654" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Nebula on left (AI) -->
+      <radialGradient id="nebula-teal" cx="20%" cy="62%" r="26%">
+        <stop offset="0%"   stop-color="#4A8FA8" stop-opacity=".10"/>
+        <stop offset="100%" stop-color="#4A8FA8" stop-opacity="0"/>
+      </radialGradient>
+      <!-- Thread gradient -->
+      <linearGradient id="thread-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="#97562F" stop-opacity=".2"/>
+        <stop offset="20%"  stop-color="#CA8654" stop-opacity=".9"/>
+        <stop offset="50%"  stop-color="#ECD394" stop-opacity="1"/>
+        <stop offset="75%"  stop-color="#DCBA63" stop-opacity=".95"/>
+        <stop offset="100%" stop-color="#C9A24B" stop-opacity=".3"/>
+      </linearGradient>
+      <!-- Node glow filter -->
+      <filter id="glow-strong" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="6" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="glow-soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="10" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <!-- Silhouette colour -->
+      <filter id="sil-glow">
+        <feGaussianBlur stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+
+      <!-- Arabic 8-pointed star clip -->
+      <clipPath id="star-clip">
+        <polygon points="240,180 255,220 295,220 265,244 278,285 240,262 202,285 215,244 185,220 225,220"/>
+      </clipPath>
+    </defs>
+
+    <!-- ── Background nebulae ── -->
+    <rect width="480" height="679" fill="none"/>
+    <ellipse cx="240" cy="390" rx="200" ry="140" fill="url(#nebula-gold)"/>
+    <ellipse cx="380" cy="430" rx="130" ry="100" fill="url(#nebula-copper)"/>
+    <ellipse cx="100" cy="420" rx="120" ry="90"  fill="url(#nebula-teal)"/>
+
+    <!-- ── Stars / constellation field ── -->
+    <!-- large stars -->
+    <circle cx="82"  cy="75"  r="1.8" fill="#ECD394" opacity=".65" filter="url(#glow-soft)"/>
+    <circle cx="398" cy="52"  r="1.6" fill="#ECD394" opacity=".58" filter="url(#glow-soft)"/>
+    <circle cx="310" cy="110" r="1.4" fill="#ECD394" opacity=".50"/>
+    <circle cx="156" cy="88"  r="1.2" fill="#ECD394" opacity=".42"/>
+    <circle cx="430" cy="140" r="1.8" fill="#DCBA63" opacity=".55" filter="url(#glow-soft)"/>
+    <circle cx="44"  cy="165" r="1.4" fill="#ECD394" opacity=".40"/>
+    <circle cx="240" cy="45"  r="1.6" fill="#ECD394" opacity=".48"/>
+    <!-- medium stars -->
+    <circle cx="120" cy="200" r="1"   fill="#ECD394" opacity=".35"/>
+    <circle cx="360" cy="195" r="1"   fill="#ECD394" opacity=".30"/>
+    <circle cx="200" cy="150" r=".8"  fill="#DCBA63" opacity=".40"/>
+    <circle cx="280" cy="160" r=".8"  fill="#DCBA63" opacity=".35"/>
+    <circle cx="60"  cy="240" r="1"   fill="#ECD394" opacity=".28"/>
+    <circle cx="420" cy="225" r="1"   fill="#ECD394" opacity=".32"/>
+    <circle cx="340" cy="80"  r=".8"  fill="#ECD394" opacity=".30"/>
+    <circle cx="170" cy="130" r=".8"  fill="#ECD394" opacity=".25"/>
+    <!-- dim stars -->
+    <circle cx="95"  cy="310" r=".6"  fill="#ECD394" opacity=".20"/>
+    <circle cx="445" cy="300" r=".6"  fill="#ECD394" opacity=".18"/>
+    <circle cx="320" cy="260" r=".6"  fill="#ECD394" opacity=".15"/>
+    <circle cx="160" cy="270" r=".6"  fill="#ECD394" opacity=".18"/>
+    <circle cx="50"  cy="130" r=".5"  fill="#ECD394" opacity=".22"/>
+    <circle cx="460" cy="180" r=".5"  fill="#ECD394" opacity=".20"/>
+
+    <!-- Constellation lines (faint) -->
+    <line x1="82"  y1="75"  x2="156" y2="88"  stroke="#ECD394" stroke-width=".4" opacity=".15"/>
+    <line x1="156" y1="88"  x2="200" y2="150" stroke="#ECD394" stroke-width=".4" opacity=".12"/>
+    <line x1="398" y1="52"  x2="310" y2="110" stroke="#ECD394" stroke-width=".4" opacity=".13"/>
+    <line x1="310" y1="110" x2="280" y2="160" stroke="#ECD394" stroke-width=".4" opacity=".10"/>
+    <line x1="240" y1="45"  x2="310" y2="110" stroke="#ECD394" stroke-width=".4" opacity=".11"/>
+
+    <!-- ══════════════════════════════════════════════
+         CIVILISATION SILHOUETTES  (RTL order)
+         Right = Athens, Centre = Baghdad, Left = Neural
+    ═══════════════════════════════════════════════════ -->
+
+    <!-- ── ATHENS (right side) — Parthenon ── -->
+    <g transform="translate(340,345)" fill="#DCBA63" opacity=".28" filter="url(#sil-glow)">
+      <!-- Pediment -->
+      <polygon points="0,0 62,0 31,-22"/>
+      <!-- Entablature -->
+      <rect x="0" y="0" width="62" height="6"/>
+      <!-- Columns (6) -->
+      <rect x="2"  y="6" width="6" height="58"/>
+      <rect x="12" y="6" width="6" height="58"/>
+      <rect x="22" y="6" width="6" height="58"/>
+      <rect x="32" y="6" width="6" height="58"/>
+      <rect x="42" y="6" width="6" height="58"/>
+      <rect x="52" y="6" width="6" height="58"/>
+      <!-- Stylobate -->
+      <rect x="-4" y="64" width="70" height="4"/>
+      <rect x="-8" y="68" width="78" height="4"/>
+    </g>
+
+    <!-- ── BAGHDAD (centre) — House of Wisdom dome ── -->
+    <g transform="translate(178,310)" fill="#DCBA63" opacity=".32" filter="url(#sil-glow)">
+      <!-- Main dome -->
+      <path d="M62,52 Q62,10 31,0 Q0,10 0,52 Z"/>
+      <!-- Drum beneath dome -->
+      <rect x="4"  y="50" width="56" height="10"/>
+      <!-- Finial -->
+      <rect x="28" y="-18" width="6" height="20"/>
+      <polygon points="28,-18 34,-18 31,-28"/>
+      <!-- Side minarets -->
+      <rect x="-14" y="30" width="8" height="62"/>
+      <polygon points="-14,30 -6,30 -10,20"/>
+      <rect x="68"  y="30" width="8" height="62"/>
+      <polygon points="68,30 76,30 72,20"/>
+      <!-- Base wall -->
+      <rect x="-18" y="60" width="98" height="32"/>
+      <!-- Arched windows (decorative) -->
+      <path d="M-4,68 Q-4,60 2,60 Q8,60 8,68 Z" fill="#0B1424" opacity=".6"/>
+      <path d="M14,68 Q14,60 20,60 Q26,60 26,68 Z" fill="#0B1424" opacity=".6"/>
+      <path d="M32,68 Q32,60 38,60 Q44,60 44,68 Z" fill="#0B1424" opacity=".6"/>
+      <path d="M50,68 Q50,60 56,60 Q62,60 62,68 Z" fill="#0B1424" opacity=".6"/>
+      <path d="M68,68 Q68,60 74,60 Q80,60 80,68 Z" fill="#0B1424" opacity=".6"/>
+    </g>
+
+    <!-- ── NEURAL AGE (left side) ── -->
+    <g transform="translate(30,345)" fill="none" stroke="#DCBA63" stroke-opacity=".28" filter="url(#sil-glow)">
+      <!-- Central hub -->
+      <circle cx="35" cy="40" r="14" fill="#DCBA63" fill-opacity=".22" stroke-opacity=".40"/>
+      <!-- Outer nodes -->
+      <circle cx="6"  cy="10" r="6"  fill="#DCBA63" fill-opacity=".18"/>
+      <circle cx="64" cy="10" r="6"  fill="#DCBA63" fill-opacity=".18"/>
+      <circle cx="6"  cy="70" r="6"  fill="#DCBA63" fill-opacity=".18"/>
+      <circle cx="64" cy="70" r="6"  fill="#DCBA63" fill-opacity=".18"/>
+      <circle cx="35" cy="4"  r="5"  fill="#DCBA63" fill-opacity=".15"/>
+      <circle cx="35" cy="76" r="5"  fill="#DCBA63" fill-opacity=".15"/>
+      <!-- Connections -->
+      <line x1="35" y1="26" x2="10"  y2="14"  stroke-width="1.4" stroke-opacity=".30"/>
+      <line x1="35" y1="26" x2="60"  y2="14"  stroke-width="1.4" stroke-opacity=".30"/>
+      <line x1="35" y1="54" x2="10"  y2="66"  stroke-width="1.4" stroke-opacity=".30"/>
+      <line x1="35" y1="54" x2="60"  y2="66"  stroke-width="1.4" stroke-opacity=".30"/>
+      <line x1="35" y1="26" x2="35"  y2="9"   stroke-width="1.4" stroke-opacity=".22"/>
+      <line x1="35" y1="54" x2="35"  y2="71"  stroke-width="1.4" stroke-opacity=".22"/>
+      <!-- Secondary net (smaller, fainter) -->
+      <circle cx="18" cy="40" r="3.5" fill="#DCBA63" fill-opacity=".14"/>
+      <circle cx="52" cy="40" r="3.5" fill="#DCBA63" fill-opacity=".14"/>
+      <line x1="21"  y1="40" x2="35" y2="40"  stroke-width="1" stroke-opacity=".20"/>
+      <line x1="49"  y1="40" x2="35" y2="40"  stroke-width="1" stroke-opacity=".20"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════════
+         LUMINOUS THREAD — the flame of ideas
+    ═══════════════════════════════════════════════════ -->
+
+    <!-- Soft glow beneath the thread -->
+    <rect x="38" y="418" width="404" height="8" rx="4"
+          fill="url(#thread-grad)" opacity=".18" filter="url(#glow-soft)"/>
+
+    <!-- Main thread line -->
+    <line x1="40" y1="422" x2="440" y2="422"
+          stroke="url(#thread-grad)" stroke-width="1.6"
+          filter="url(#glow-strong)"/>
+
+    <!-- Athens node (right) -->
+    <g transform="translate(390,422)" filter="url(#glow-strong)">
+      <rect x="-5" y="-5" width="10" height="10" rx="1"
+            transform="rotate(45)" fill="#CA8654" opacity=".95"/>
+      <circle cx="0" cy="0" r="16" fill="#CA8654" fill-opacity=".08"/>
+    </g>
+
+    <!-- Baghdad node (centre — larger, brighter) -->
+    <g transform="translate(240,422)" filter="url(#glow-strong)">
+      <circle cx="0" cy="0" r="24" fill="#DCBA63" fill-opacity=".07"/>
+      <circle cx="0" cy="0" r="14" fill="#DCBA63" fill-opacity=".10"/>
+      <rect x="-7" y="-7" width="14" height="14" rx="1.5"
+            transform="rotate(45)" fill="#ECD394" opacity=".98"/>
+      <!-- Decorative ring -->
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#DCBA63"
+              stroke-width=".8" stroke-opacity=".35" stroke-dasharray="3 4"/>
+    </g>
+
+    <!-- Neural node (left) -->
+    <g transform="translate(90,422)" filter="url(#glow-strong)">
+      <rect x="-5" y="-5" width="10" height="10" rx="1"
+            transform="rotate(45)" fill="#DCBA63" opacity=".88"/>
+      <circle cx="0" cy="0" r="14" fill="#DCBA63" fill-opacity=".08"/>
+    </g>
+
+    <!-- Small node labels (very faint, below thread) -->
+    <text x="390" y="440" text-anchor="middle"
+          font-family="'Reem Kufi', sans-serif" font-size="7"
+          fill="#A99B7D" opacity=".55" letter-spacing=".12em">أثينا</text>
+    <text x="240" y="440" text-anchor="middle"
+          font-family="'Reem Kufi', sans-serif" font-size="7"
+          fill="#A99B7D" opacity=".55" letter-spacing=".12em">بغداد</text>
+    <text x="90"  y="440" text-anchor="middle"
+          font-family="'Reem Kufi', sans-serif" font-size="7"
+          fill="#A99B7D" opacity=".55" letter-spacing=".12em">الذكاء</text>
+
+    <!-- ── Arabic geometric star (centre background ornament) ── -->
+    <!-- Faint 8-pointed star behind Baghdad dome -->
+    <g transform="translate(240,380)" opacity=".07" fill="#DCBA63">
+      <polygon points="0,-60 14,-14 60,0 14,14 0,60 -14,14 -60,0 -14,-14"/>
+      <polygon points="0,-60 14,-14 60,0 14,14 0,60 -14,14 -60,0 -14,-14"
+               transform="rotate(22.5)"/>
+    </g>
+
+    <!-- ── Arabesque tendrils (decorative, very faint) ── -->
+    <g stroke="#DCBA63" stroke-width=".8" fill="none" opacity=".09">
+      <!-- Left tendril -->
+      <path d="M 30,460 Q 50,440 70,460 Q 90,480 110,460 Q 130,440 150,460"/>
+      <path d="M 20,475 Q 45,458 65,475 Q 85,492 105,475"/>
+      <!-- Right tendril -->
+      <path d="M 330,460 Q 350,440 370,460 Q 390,480 410,460 Q 430,440 450,460"/>
+      <path d="M 335,475 Q 358,458 378,475 Q 398,492 418,475"/>
+    </g>
+  </svg>
+
+  <!-- Gilt double frame -->
+  <div class="frame-outer" aria-hidden="true"></div>
+  <div class="frame-inner" aria-hidden="true"></div>
+
+  <!-- Edge vignette -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ── Content layer ── -->
+  <div class="content">
+    <div class="series-label" style="visibility:hidden;height:0;overflow:hidden;"></div>
+
+    <h1 class="title">رحلة في<br>الفكر الإنساني</h1>
+
+    <div class="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-gem"></span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="subtitle">من أثينا وبغداد إلى عصر الذكاء الاصطناعي</p>
+
+    <div class="author-block">
+      <span class="author-rule" aria-hidden="true"></span>
+      <div class="author-name">عصام باعزيز</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
